@@ -1,0 +1,78 @@
+{
+  "brand": "AgentBridge Assistant",
+  "networks": [
+    {
+      "name": "agentbridge",
+      "front_man": "agentbridge_assistant",
+      "hocon": "./agentbridge.network.json",
+      "description": "Ask AgentBridge about your current workspace and collaborate with approved Open Agentic Web partner sites.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What agents and tasks are currently in my AgentBridge workspace?",
+        "Which published Open Agentic Web agents have I discovered so far?",
+        "Ask Tidewhistle Guesthouse what rooms it offers and how to book.",
+        "Can you automatically charge my credit card or send emails for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "/api/oaw/v1",
+    "mock": false,
+    "publisher_funded": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites listed in allowed_peers, after the visitor approves on the consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentbridge",
+    "front_man": "agentbridge_assistant",
+    "available": false,
+    "reason": "This deployment does not expose a public MCP facade."
+  },
+  "theme": {
+    "primary": "#244D3A"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentbridge",
+        "front_man": "agentbridge_assistant",
+        "aliases": [
+          "agentbridge",
+          "agentbridge_assistant"
+        ],
+        "url": "agentbridge"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "server",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workspace_info"
+    ]
+  }
+}

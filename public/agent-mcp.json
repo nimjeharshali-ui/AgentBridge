@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "agentbridge",
+  "front_man": "agentbridge_assistant",
+  "available": false,
+  "reason": "This deployment does not expose a public MCP facade."
+}
