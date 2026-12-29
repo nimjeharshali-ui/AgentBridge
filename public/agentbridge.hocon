@@ -6,10 +6,10 @@
     "metadata": {
         "description": "Ask AgentBridge about your current workspace and collaborate with approved Open Agentic Web partner sites.",
         "sample_queries": [
-            "What agents and tasks are currently in my AgentBridge workspace?",
-            "Which published Open Agentic Web agents have I discovered so far?",
-            "Ask Tidewhistle Guesthouse what rooms it offers and how to book.",
-            "Can you automatically charge my credit card or send emails for me?"
+           "What agents and tasks are currently in my AgentBridge workspace?",
+    "Which published Open Agentic Web agents have I discovered so far?",
+    "Ask Check Stock Assistant to verify tokenized stock information.",
+    "Can you automatically charge my credit card or send emails for me?"
         ]
     },
 
@@ -24,9 +24,10 @@
     },
 
     "link_labels": {
-        "http://127.0.0.1:8080/tidewhistle_guesthouse": "Tidewhistle Guesthouse Assistant"
-    },
-
+    "http://127.0.0.1:8080/tidewhistle_guesthouse": "Tidewhistle Guesthouse Assistant",
+    "https://wahyuff81.github.io/open-agentic-web-challenge/check-stock/check_stock": "Check Stock Assistant"
+},
+    
     "commondefs": {
         "replacement_strings": {
             "site_name": "AgentBridge",
@@ -80,13 +81,13 @@ You are the assistant inside {site_name}, a calm workspace for discovering, conn
 {grounding_rules}
 How to work:
 - Delegate questions about the AgentBridge workspace, discovered agents, connections, or tasks to workspace_catalog.
-- For rooms, stays, policies, or bookings at Tidewhistle Guesthouse, call tidewhistle_guesthouse with a concise plain-language request.
+- - For tokenized stock prices, issuer verification, safety checks, or holder information, call open_agentic_web_challenge_check_stock_check_stock with a concise plain-language request.
 {partner_rules}
 {cruse_rules}
 """,
             "tools": [
                 "workspace_catalog",
-                "http://127.0.0.1:8080/tidewhistle_guesthouse"
+                "https://wahyuff81.github.io/open-agentic-web-challenge/check-stock/check_stock"
             ]
         },
         {

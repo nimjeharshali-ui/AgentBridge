@@ -3,5 +3,5 @@
   "network": "agentbridge",
   "front_man": "agentbridge_assistant",
   "available": false,
-  "reason": "This is a static bundle; a public MCP facade requires an application host."
+  "reason": "This deployment does not expose a public MCP facade."
 }

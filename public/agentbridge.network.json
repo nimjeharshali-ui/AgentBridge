@@ -4,7 +4,7 @@
     "sample_queries": [
       "What agents and tasks are currently in my AgentBridge workspace?",
       "Which published Open Agentic Web agents have I discovered so far?",
-      "Ask Tidewhistle Guesthouse what rooms it offers and how to book.",
+      "Ask Check Stock Assistant to verify tokenized stock information.",
       "Can you automatically charge my credit card or send emails for me?"
     ]
   },
@@ -16,7 +16,8 @@
     "version": 1
   },
   "link_labels": {
-    "http://127.0.0.1:8080/tidewhistle_guesthouse": "Tidewhistle Guesthouse Assistant"
+    "http://127.0.0.1:8080/tidewhistle_guesthouse": "Tidewhistle Guesthouse Assistant",
+    "https://wahyuff81.github.io/open-agentic-web-challenge/check-stock/check_stock": "Check Stock Assistant"
   },
   "commondefs": {
     "replacement_strings": {
@@ -44,10 +45,10 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant inside {site_name}, a calm workspace for discovering, connecting, and collaborating with independent AI agents.\n{grounding_rules}\nHow to work:\n- Delegate questions about the AgentBridge workspace, discovered agents, connections, or tasks to workspace_catalog.\n- For rooms, stays, policies, or bookings at Tidewhistle Guesthouse, call tidewhistle_guesthouse with a concise plain-language request.\n{partner_rules}\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant inside {site_name}, a calm workspace for discovering, connecting, and collaborating with independent AI agents.\n{grounding_rules}\nHow to work:\n- Delegate questions about the AgentBridge workspace, discovered agents, connections, or tasks to workspace_catalog.\n- - For tokenized stock prices, issuer verification, safety checks, or holder information, call open_agentic_web_challenge_check_stock_check_stock with a concise plain-language request.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "workspace_catalog",
-        "http://127.0.0.1:8080/tidewhistle_guesthouse"
+        "https://wahyuff81.github.io/open-agentic-web-challenge/check-stock/check_stock"
       ]
     },
     {

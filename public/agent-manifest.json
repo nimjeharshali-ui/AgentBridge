@@ -1,3 +1,4 @@
+
 {
   "brand": "AgentBridge Assistant",
   "networks": [
@@ -12,7 +13,7 @@
       "sample_queries": [
         "What agents and tasks are currently in my AgentBridge workspace?",
         "Which published Open Agentic Web agents have I discovered so far?",
-        "Ask Tidewhistle Guesthouse what rooms it offers and how to book.",
+        "Ask Check Stock Assistant to verify tokenized stock information.",
         "Can you automatically charge my credit card or send emails for me?"
       ]
     }
@@ -24,7 +25,7 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://127.0.0.1:8080"
+    "https://wahyuff81.github.io"
   ],
   "peer_policy": {
     "mode": "closed",
@@ -60,7 +61,7 @@
     }
   },
   "deployment": {
-    "mode": "server",
+    "mode": "static",
     "self_contained_runtime": true,
     "browser_mock": false,
     "direct_byok": true,
