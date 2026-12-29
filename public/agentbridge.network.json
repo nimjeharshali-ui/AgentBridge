@@ -16,7 +16,6 @@
     "version": 1
   },
   "link_labels": {
-    "http://127.0.0.1:8080/tidewhistle_guesthouse": "Tidewhistle Guesthouse Assistant",
     "https://wahyuff81.github.io/open-agentic-web-challenge/check-stock/check_stock": "Check Stock Assistant"
   },
   "commondefs": {
@@ -45,7 +44,7 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant inside {site_name}, a calm workspace for discovering, connecting, and collaborating with independent AI agents.\n{grounding_rules}\nHow to work:\n- Delegate questions about the AgentBridge workspace, discovered agents, connections, or tasks to workspace_catalog.\n- - For tokenized stock prices, issuer verification, safety checks, or holder information, call open_agentic_web_challenge_check_stock_check_stock with a concise plain-language request.\n{partner_rules}\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant inside {site_name}, a calm workspace for discovering, connecting, and collaborating with independent AI agents.\n{grounding_rules}\nHow to work:\n- Delegate questions about the AgentBridge workspace, discovered agents, connections, or tasks to workspace_catalog.\n- For tokenized stock prices, issuer verification, safety checks, or holder information, you MUST call open_agentic_web_challenge_check_stock_check_stock with a concise plain-language request. Do not answer these requests from general knowledge without attempting the partner call.\n{partner_rules}\n{cruse_rules}\n",
       "tools": [
         "workspace_catalog",
         "https://wahyuff81.github.io/open-agentic-web-challenge/check-stock/check_stock"
